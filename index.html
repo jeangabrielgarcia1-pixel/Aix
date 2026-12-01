@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Les toiles et la démarche de Jean Gabriel Garcia, artiste peintre indépendant à Aix-en-Provence.">
+  <title>Jean Gabriel Garcia</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./contenu.js" defer></script>
+  <script src="./galerie.js" defer></script>
+</head>
+<body id="accueil">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="site-header frame">
+    <a class="signature" href="#accueil" data-texte="nom">Jean Gabriel Garcia</a>
+    <nav aria-label="Navigation principale">
+      <a href="#toiles">Toiles</a>
+      <a href="#demarche">Démarche</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <aside class="preview frame" id="apercu" hidden>
+    <p>Les photos sélectionnées restent dans ce navigateur le temps de l’aperçu.</p>
+    <div class="preview-tools">
+      <button class="outline" type="button" id="choisir-images">Essayer mes photos</button>
+      <input type="file" id="fichiers-apercu" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden>
+      <a class="outline" id="archive" href="./portfolio-jean-gabriel-garcia.zip" download hidden>Télécharger le site et le guide</a>
+    </div>
+    <p id="etat-apercu" class="preview-status" role="status" hidden></p>
+  </aside>
+
+  <main id="contenu">
+    <section class="hero frame" aria-labelledby="titre-accueil">
+      <div class="hero-texte">
+        <span class="trait" aria-hidden="true"></span>
+        <h1 id="titre-accueil" data-texte="nom">Jean Gabriel Garcia</h1>
+        <p data-texte="sousTitre">Artiste peintre à Aix-en-Provence</p>
+        <a class="primary" href="#toiles" data-texte="lienToiles">Voir les toiles</a>
+      </div>
+      <div id="oeuvre-accueil" class="vedette" hidden></div>
+    </section>
+
+    <section class="galerie frame" id="toiles" aria-labelledby="titre-toiles">
+      <div class="section-titre">
+        <h2 id="titre-toiles" data-texte="titreToiles">Toiles</h2>
+        <span id="nombre-toiles" class="petit"></span>
+      </div>
+      <p id="galerie-vide" data-texte="galerieVide" hidden></p>
+      <ul class="grille" id="grille"></ul>
+    </section>
+
+    <section class="demarche" id="demarche" aria-labelledby="titre-demarche">
+      <div class="frame demarche-contenu">
+        <div class="section-titre"><h2 id="titre-demarche" data-texte="titreDemarche">Démarche</h2></div>
+        <div class="bio">
+          <div id="biographie"></div>
+          <figure id="portrait" hidden></figure>
+        </div>
+        <figure class="presse">
+          <blockquote><p id="citation"></p></blockquote>
+          <figcaption id="attribution"></figcaption>
+        </figure>
+        <p class="video"><a id="lien-video" hidden></a></p>
+      </div>
+    </section>
+
+    <section class="contact frame" id="contact" aria-labelledby="titre-contact">
+      <div class="section-titre"><h2 id="titre-contact" data-texte="titreContact">Contact</h2></div>
+      <p class="lieu" data-texte="ville">Aix-en-Provence</p>
+      <address id="coordonnees" hidden></address>
+    </section>
+  </main>
+  <footer class="frame site-footer">
+    <span data-texte="nom">Jean Gabriel Garcia</span>
+    <a href="#accueil">Retour en haut</a>
+  </footer>
+
+  <dialog id="visionneuse" aria-labelledby="titre-visionneuse">
+    <h2 id="titre-visionneuse" class="sr-only">Œuvre agrandie</h2>
+    <div class="visionneuse-barre">
+      <span id="position" aria-live="polite"></span>
+      <button type="button" class="commande" id="fermer" aria-label="Fermer" autofocus>×</button>
+    </div>
+    <figure class="agrandissement">
+      <div class="agrandissement-image" id="image-visionneuse"></div>
+      <figcaption id="legende-visionneuse" aria-live="polite" hidden></figcaption>
+    </figure>
+    <div class="visionneuse-commandes" id="commandes">
+      <button type="button" class="commande" id="precedente" aria-label="Œuvre précédente">‹</button>
+      <button type="button" class="commande" id="suivante" aria-label="Œuvre suivante">›</button>
+    </div>
+  </dialog>
+  <noscript><p class="frame">Activez JavaScript pour consulter les œuvres et la démarche.</p></noscript>
+</body>
+</html>
