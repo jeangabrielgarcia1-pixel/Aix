@@ -37,6 +37,10 @@ window.PORTFOLIO = {
     telephone: { actif: true, valeur: "+33 7 77 96 79 56" },
   },
 
+  // Adresse du site GoatCounter, par exemple https://mon-site.goatcounter.com.
+  // Une valeur vide désactive le comptage.
+  goatCounter: "",
+
   // Changer le numéro pour choisir une autre œuvre d’accueil.
   oeuvreAccueil: 1,
 

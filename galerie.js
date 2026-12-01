@@ -20,6 +20,7 @@ let indexActif = 0;
 let declencheur;
 let pointTactile;
 let cibleImport = null;
+let chargementCompteur;
 
 function element(balise, texte, classe) {
   const noeud = document.createElement(balise);
@@ -161,12 +162,39 @@ async function chargerGalerie() {
   afficherGalerie();
 }
 
+// Charge le compteur au premier agrandissement sur le site en ligne.
+function compterAgrandissement(id) {
+  const origine = donnees.goatCounter?.trim().replace(/\/$/, "");
+  if (apercu || location.protocol !== "https:" || !/^https:\/\/[a-z0-9][a-z0-9-]*\.goatcounter\.com$/i.test(origine ?? "")) return;
+  if (!chargementCompteur) {
+    chargementCompteur = new Promise((resoudre) => {
+      const script = document.createElement("script");
+      script.src = "https://gc.zgo.at/count.js";
+      script.dataset.goatcounter = origine + "/count";
+      script.dataset.goatcounterSettings = JSON.stringify({ no_onload: true });
+      script.addEventListener("load", resoudre, { once: true });
+      script.addEventListener("error", resoudre, { once: true });
+      document.head.append(script);
+    });
+  }
+  chargementCompteur.then(() => {
+    window.goatcounter?.count?.({
+      path: "toile-" + numero(id),
+      title: "Toile " + numero(id),
+      event: true,
+      no_session: true,
+      referrer: "",
+    });
+  });
+}
+
 function afficherAgrandissement() {
   const oeuvre = liste[indexActif];
   zoneImage.replaceChildren(construireImage(oeuvre.src, description(oeuvre)));
   remplirLegende(parId("legende-visionneuse"), oeuvre);
   parId("position").textContent = (indexActif + 1) + " / " + liste.length;
   parId("commandes").hidden = liste.length < 2;
+  compterAgrandissement(oeuvre.id);
 }
 
 function ouvrir(id, bouton) {

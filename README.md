@@ -26,3 +26,9 @@ Décide d’abord si tu veux afficher un e-mail, un téléphone, les deux ou seu
 Après validation de l’aperçu et du contact, prépare un dépôt **Public** pour bénéficier de GitHub Pages avec GitHub Free. Dans **Code** → **Add file** → **Upload files**, importe le contenu décompressé de l’archive à la racine, avec les dossiers `images` et `polices`. Le fichier `index.html` doit se trouver à la racine. Clique sur **Commit changes**.
 
 Ouvre **Settings** → **Pages**. Dans **Build and deployment**, sélectionne **Deploy from a branch**, choisis `main` et `/(root)`, puis clique sur **Save**. Quand le déploiement est terminé, retourne à **Settings** → **Pages** et clique sur **Visit site** pour ouvrir l’adresse publiée. Tes prochains changements sur `main` seront déployés automatiquement.
+
+## Compter les agrandissements d’œuvres
+
+Après avoir créé ton site sur [GoatCounter](https://www.goatcounter.com/), ouvre `contenu.js` dans GitHub et renseigne `goatCounter` avec l’adresse HTTPS de ton tableau de bord. N’ajoute pas de clé API au dépôt.
+
+Dans GoatCounter, les événements `toile-01` à `toile-20` correspondent aux photos affichées en grand. Sélectionne le fuseau **Europe/Paris** pour lire les chiffres quotidiens à l’heure d’Aix-en-Provence.
