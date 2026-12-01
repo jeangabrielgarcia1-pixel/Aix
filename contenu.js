@@ -39,7 +39,7 @@ window.PORTFOLIO = {
 
   // Adresse du site GoatCounter, par exemple https://mon-site.goatcounter.com.
   // Une valeur vide désactive le comptage.
-  goatCounter: "",
+  goatCounter: "https://jeangabrielgarcia.goatcounter.com",
 
   // Changer le numéro pour choisir une autre œuvre d’accueil.
   oeuvreAccueil: 1,
